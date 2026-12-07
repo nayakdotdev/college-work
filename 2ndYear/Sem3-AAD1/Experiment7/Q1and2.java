@@ -4,7 +4,10 @@
 // more than the first node then make the new node as the last node. Display the
 // linked list after considering all the integers in the list.
 
-class Q1{
+// Write a method to print the Singly Linked List in reverse order for the linked
+// list created in Q-1. Hint: Use recursion.
+
+class Q1and2{
     class Node{
         int data;
         Node next;
@@ -33,6 +36,12 @@ class Q1{
             temp.next=nn;
         }
     }
+    void reversePrint(Node temp){
+        if(temp==null)
+            return;
+        reversePrint(temp.next);
+        System.out.print(temp.data+" ");
+    }
     void display(){
         Node temp=head;
         while(temp!=null){
@@ -41,10 +50,13 @@ class Q1{
         }
     }
     void main(){
-        Q1 ob=new Q1();
+        Q1and2 ob=new Q1and2();
         int a[]={5,3,7,2,8,4};
         for(int x:a)
             ob.insert(x);
+        System.out.print("Linked List: ");
         ob.display();
+        System.out.print("\nReverse List: ");
+        ob.reversePrint(ob.head);
     }
 }
